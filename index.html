@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETCHED — Show me the etch.</title>
+<meta name="description" content="Every coin says rune. Paste a Solana CA or a rune name and ETCHED reads Bitcoin: is the rune etched, is it this coin's, and who holds the premine.">
+<meta property="og:title" content="ETCHED — Show me the etch.">
+<meta property="og:description" content="Paste a Solana CA. Bitcoin answers: ETCHED, NAME TAKEN or NOT ETCHED.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/word.webp">
+<link rel="preload" as="image" href="assets/seal-etched.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="dots"></canvas>
+<div class="page">
+  <header class="top" id="top">
+    <a class="brand" href="/"><img src="assets/mark.png" alt=""><span>ETCHED</span></a>
+    <nav class="nav">
+      <a class="on" href="#top">Check</a><a href="#register">Register</a><a href="#copies">Copies</a><a href="#method">Method</a>
+    </nav>
+    <div class="top-r">
+      <a class="icon-btn" id="xLink" href="#" target="_blank" rel="noopener" aria-label="ETCHED on X" hidden><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+      <a class="pill" id="buyLink" href="https://pump.fun" target="_blank" rel="noopener">Buy $ETCHED</a>
+    </div>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="hero">
+      <div class="seal-wrap">
+        <img class="seal" data-v="etched" src="assets/seal-etched.webp" alt="Etched seal">
+        <img class="seal" data-v="taken" src="assets/seal-taken.webp" alt="Name taken seal">
+        <img class="seal" data-v="not" src="assets/seal-not.webp" alt="Not etched seal">
+      </div>
+      <img class="word" id="word" src="assets/word.webp" alt="ETCHED">
+    </div>
+    <div class="caption" id="cap"></div>
+  </section>
+
+  <section class="lead">
+    <h1>Every coin says rune.<br><em>Paste the CA. Bitcoin answers.</em></h1>
+    <div class="check">
+      <form class="search" id="form" autocomplete="off">
+        <input id="q" placeholder="Paste a Solana CA or a rune name" aria-label="Solana CA or rune name" spellcheck="false">
+        <button class="pill" type="submit">Stamp it
+          <svg width="15" height="15" viewBox="0 0 15 15"><path d="M1 7.5h11.5M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+      </form>
+      <div class="tries">Try
+        <button data-q="Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH">RuneX</button>
+        <button data-q="SEALED•RUNES">SEALED•RUNES</button>
+        <button data-q="BviYtfn4ZEvqvuPf5DVsyzDuEU8mFNipLAfasFStpump">runes.fun</button>
+        <button data-q="RUNEX">RUNEX</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <a class="stat" href="#method">
+      <strong><svg viewBox="0 0 20 20"><path d="M3 10.5l4.2 4.2L17 4.8" stroke="#F5B52E" stroke-width="2.6" fill="none"/></svg><span id="sRunes">—</span></strong>
+      <div class="l">runes etched on Bitcoin</div>
+      <div class="s" id="sBlock">Reading Bitcoin…</div>
+    </a>
+    <a class="stat" href="#register">
+      <strong><span id="sEtchy">—</span></strong>
+      <div class="l">Etchy runes to check</div>
+      <div class="s">Each CA is written into its rune</div>
+    </a>
+    <a class="stat" href="#copies">
+      <strong class="bad"><span id="sCopies">—</span></strong>
+      <div class="l">copies on the register</div>
+      <div class="s">Same name as a real rune coin, launched later</div>
+    </a>
+    <a class="stat" href="#register" data-filter="claimed">
+      <strong class="warn"><span id="sClaimed">—</span></strong>
+      <div class="l">say rune, have none</div>
+      <div class="s">Rune in the name, nothing on Bitcoin</div>
+    </a>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section class="sec" id="register">
+    <div class="sec-head">
+      <div><div class="kick">Live now</div><h2>Today's register</h2></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="etched">Etched</button>
+        <button data-f="pending">Being etched</button>
+        <button data-f="copy">Copies</button>
+        <button data-f="claimed">Claimed</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"><div class="empty"><span class="spin" style="display:inline-block;vertical-align:middle;margin-right:10px"></span>Reading the register…</div></div>
+    <div class="more"><button class="btn-ghost" id="moreBtn" hidden>Show more</button></div>
+  </section>
+
+  <section class="sec" id="copies">
+    <div class="sec-head">
+      <div><div class="kick">Copies</div><h2>Same name. No rune.</h2></div>
+      <p>A coin that takes the name of a rune coin that launched first, without a rune of its own. The original's CA is right next to it.</p>
+    </div>
+    <div class="copies" id="copyList"></div>
+  </section>
+
+  <section class="sec" id="method">
+    <div class="sec-head">
+      <div><div class="kick">Method</div><h2>Three stamps. Nothing else.</h2></div>
+      <p>No scores, no opinions. Every stamp comes from data you can open yourself.</p>
+    </div>
+    <div class="verdicts">
+      <div class="card vd"><img src="assets/seal-etched.webp" alt=""><h3 style="color:#F5C542">ETCHED ✓</h3><p>The rune exists on Bitcoin and belongs to this coin: the CA is written into the rune's own data, or the launchpad names it in its record.</p></div>
+      <div class="card vd"><img src="assets/seal-taken.webp" alt=""><h3 style="color:#C9D2DC">NAME TAKEN</h3><p>A rune with this coin's name exists on Bitcoin, but it belongs to someone else. The name alone proves nothing.</p></div>
+      <div class="card vd"><img src="assets/seal-not.webp" alt=""><h3 style="color:#FF5C6C">NOT ETCHED ✗</h3><p>No rune on Bitcoin carries this coin's name or CA. It says rune, and that's all it does.</p></div>
+    </div>
+    <div class="steps">
+      <div class="card st"><div class="n">01</div><h4>Find the rune</h4><p>We ask the launchpad first (Etchy, runes.fun), then look up every rune name the coin's name and ticker could point at.</p></div>
+      <div class="card st"><div class="n">02</div><h4>Read Bitcoin</h4><p>Block, time, supply, mint terms and premine come straight from the rune's etching on Bitcoin, through ordinals.com.</p></div>
+      <div class="card st"><div class="n">03</div><h4>Prove the link</h4><p>We read the rune's inscription data. If this CA is written there, Bitcoin itself says the rune is this coin's. Then we follow the premine.</p></div>
+    </div>
+    <div class="src">Bitcoin: ordinals.com · Launches: Etchy, runes.fun · Markets: Jupiter, DexScreener</div>
+  </section>
+
+  <footer class="foot">
+    <a class="brand" href="/"><img src="assets/mark.png" alt=""><span>ETCHED</span></a>
+    <div class="ca" id="footCa" hidden><span>$ETCHED</span><span id="footCaText"></span><button id="footCaCopy">Copy</button></div>
+    <small>ETCHED reads public data from Bitcoin and Solana. It is not financial advice. Every stamp links to its source, so check it yourself.</small>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
