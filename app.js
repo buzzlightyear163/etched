@@ -278,13 +278,13 @@ document.addEventListener('click', (e) => {
 if (params.get('q')) runCheck(params.get('q'), false);
 
 /* ---------- register ---------- */
-let BOARD = [], filter = 'all', shown = 12;
+let BOARD = [], filter = 'all', shown = 12, sortBy = 'mcap';
 const TAG = { etched: 'ETCHED ✓', pending: 'BEING ETCHED', copy: 'COPY', claimed: 'CLAIMED' };
 
 function card(it) {
   let det = '';
   if (it.label === 'etched' && it.rune) det = `<span class="rn">${esc(it.rune.name && it.rune.name.length > 22 ? short(it.rune.name, 5, 8) : it.rune.name)}</span><br>${esc(it.source === 'Etchy' ? `Rune ${it.rune.id || ''} · CA on Bitcoin` : `Named by ${it.source}`)}`;
-  else if (it.label === 'copy' && it.copyOf) det = `Same name as <b>${esc(it.copyOf.name)}</b>, launched later.<br>No rune of its own.`;
+  else if (it.label === 'copy' && it.copyOf) det = `Same ${it.matchBy === 'ticker' ? `ticker as <b>${esc(it.copyOf.name)}</b> ($${esc(it.copyOf.symbol)})` : `name as <b>${esc(it.copyOf.name)}</b>`}, launched later.<br>No rune of its own.`;
   else det = esc(it.detail || '');
   return `<article class="card rc" data-check="${esc(it.mint)}">
     <div class="rc-top">
@@ -297,7 +297,8 @@ function card(it) {
   </article>`;
 }
 function drawGrid() {
-  const list = BOARD.filter((x) => filter === 'all' || x.label === filter);
+  const list = BOARD.filter((x) => filter === 'all' || x.label === filter)
+    .slice().sort((a, b) => sortBy === 'mcap' ? (b.mcap || 0) - (a.mcap || 0) : (Date.parse(b.createdAt || 0) || 0) - (Date.parse(a.createdAt || 0) || 0));
   $('#grid').innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<div class="empty">Nothing here right now.</div>';
   $('#moreBtn').hidden = list.length <= shown;
 }
@@ -308,12 +309,18 @@ function setFilter(f) {
 }
 $('#filters').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
 $('#moreBtn').addEventListener('click', () => { shown += 12; drawGrid(); });
+$('#sort').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  sortBy = b.dataset.s; shown = 12;
+  $$('#sort button').forEach((x) => x.classList.toggle('on', x === b));
+  drawGrid();
+});
 
 function drawCopies() {
-  const list = BOARD.filter((x) => x.label === 'copy');
+  const list = BOARD.filter((x) => x.label === 'copy').sort((a, b) => (b.mcap || 0) - (a.mcap || 0));
   $('#copyList').innerHTML = list.length ? list.slice(0, 20).map((it) => `<div class="card cp">
       ${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ph(it.name)}
-      <div class="w"><b>${esc(it.name)}</b> <span class="mono">${esc(short(it.mint, 6, 6))}</span><br>Copies <b>${esc(it.copyOf.name)}</b>, the original: <span class="mono">${esc(short(it.copyOf.mint, 6, 6))}</span></div>
+      <div class="w"><b>${esc(it.name)}</b> <span class="mono">${esc(short(it.mint, 6, 6))}</span><br>Same ${it.matchBy === 'ticker' ? 'ticker' : 'name'} as <b>${esc(it.copyOf.name)}</b>, the original: <span class="mono">${esc(short(it.copyOf.mint, 6, 6))}</span></div>
       <span class="tag copy">COPY</span>
       <button class="btn-ghost" data-check="${esc(it.copyOf.mint)}">Check the original</button>
     </div>`).join('') : '<div class="card empty">No copies on the register right now. They usually show up within hours of a rune coin running.</div>';
