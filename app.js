@@ -1,6 +1,6 @@
 // ETCHED front end
 const CONFIG = {
-  ca: 'C5hqdD8tyz3r7W3D7ChMxFviRMrvJfJLhdCZo6Mfpump', // $ETCHED contract address
+  ca: '',          // $ETCHED contract address, set at launch
   x: '',           // X profile URL
 };
 
